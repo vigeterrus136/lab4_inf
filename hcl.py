@@ -1,5 +1,3 @@
-import re
-
 HCL_COMMA = ','
 HCL_EQUAL = '='
 HCL_LEFTBRACKET = '['
@@ -13,52 +11,139 @@ WHITESPACE = [' ', '\t', '\b', '\n', '\r']
 SYNTAX = [HCL_COMMA, HCL_EQUAL, HCL_LEFTBRACKET, HCL_RIGHTBRACKET,
           HCL_LEFTBRACE, HCL_RIGHTBRACE]
 
-number_regex = re.compile(
-    r"(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)\s*(.*)",
-    re.DOTALL
-)
-string_regex = re.compile(
-    r"(\"(?:[^\\\"]|\\['\"\\/bfnrt]|\\u[0-9a-fA-F]{4})*?\")\s*(.*)",
-    re.DOTALL
-)
-null_regex = re.compile(r"(null)\s*(.*)", re.DOTALL)
-bool_regex = re.compile(r"(true|false)\s*(.*)", re.DOTALL)
+FALSE_LEN = len('false')
+TRUE_LEN = len('true')
+NULL_LEN = len('null')
+
+
+def _is_boundary(string, idx):
+    if idx >= len(string):
+        return True
+    return (string[idx] in WHITESPACE) or (string[idx] in SYNTAX)
 
 
 def lex_string(string):
-    match = string_regex.match(string)
-    if not match:
+    if not string or string[0] != QUOTE:
         return None, string
 
-    val_string, rest = match.groups()
-    return eval(val_string), rest
+    i = 1
+    out = []
+
+    while i < len(string):
+        c = string[i]
+        i += 1
+
+        if c == QUOTE:
+            while i < len(string) and string[i] in WHITESPACE:
+                i += 1
+            return ''.join(out), string[i:]
+
+        if c != '\\':
+            out.append(c)
+            continue
+
+        if i >= len(string):
+            raise Exception('End of string escape sequence missing')
+
+        esc = string[i]
+        i += 1
+
+        if esc in ['"', '\\', '/']:
+            out.append(esc)
+        elif esc == "'":
+            out.append("'")
+        elif esc == 'b':
+            out.append('\b')
+        elif esc == 'f':
+            out.append('\f')
+        elif esc == 'n':
+            out.append('\n')
+        elif esc == 'r':
+            out.append('\r')
+        elif esc == 't':
+            out.append('\t')
+        elif esc == 'u':
+            if i + 4 > len(string):
+                raise Exception('Bad \\u escape: too short')
+            hexpart = string[i:i+4]
+            for ch in hexpart:
+                if ch not in '0123456789abcdefABCDEF':
+                    raise Exception('Bad \\u escape: {}'.format(hexpart))
+            out.append(chr(int(hexpart, 16)))
+            i += 4
+        else:
+            raise Exception('Unknown escape sequence: \\{}'.format(esc))
+
+    raise Exception('End of string quote missing')
 
 
 def lex_number(string):
-    match = number_regex.match(string)
-    if not match:
+    if not string:
         return None, string
 
-    val_number, rest = match.groups()
-    return eval(val_number), rest
+    i = 0
+    n = len(string)
+
+    if i < n and string[i] == '-':
+        i += 1
+        if i >= n:
+            return None, string
+
+    if i < n and string[i] == '0':
+        i += 1
+    elif i < n and string[i].isdigit() and string[i] != '0':
+        i += 1
+        while i < n and string[i].isdigit():
+            i += 1
+    else:
+        return None, string
+
+    has_frac = False
+    has_exp = False
+
+    if i < n and string[i] == '.':
+        if i + 1 >= n or not string[i + 1].isdigit():
+            return None, string
+        has_frac = True
+        i += 1
+        while i < n and string[i].isdigit():
+            i += 1
+
+    if i < n and string[i] in 'eE':
+        j = i + 1
+        if j < n and string[j] in '+-':
+            j += 1
+        if j >= n or not string[j].isdigit():
+            return None, string
+        has_exp = True
+        i = j + 1
+        while i < n and string[i].isdigit():
+            i += 1
+
+    j = i
+    while j < n and string[j] in WHITESPACE:
+        j += 1
+
+    num_text = string[:i]
+    rest = string[j:]
+
+    if has_frac or has_exp:
+        return float(num_text), rest
+    return int(num_text), rest
 
 
 def lex_null(string):
-    match = null_regex.match(string)
-    if match is not None:
-        _, rest = match.groups()
-        return 'null', rest
-    else:
-        return None, string
+    if len(string) >= NULL_LEN and string[:NULL_LEN] == 'null' and _is_boundary(string, NULL_LEN):
+        return 'null', string[NULL_LEN:]
+    return None, string
 
 
 def lex_bool(string):
-    match = bool_regex.match(string)
-    if match is not None:
-        val_bool, rest = match.groups()
-        return val_bool == 'true', rest
-    else:
-        return None, string
+    if len(string) >= TRUE_LEN and string[:TRUE_LEN] == 'true' and _is_boundary(string, TRUE_LEN):
+        return True, string[TRUE_LEN:]
+    if len(string) >= FALSE_LEN and string[:FALSE_LEN] == 'false' and _is_boundary(string, FALSE_LEN):
+        return False, string[FALSE_LEN:]
+    return None, string
 
 
 def lex(string):
@@ -128,7 +213,6 @@ def parse_array(tokens):
 
 
 def parse_object(tokens):
-
     obj = {}
     t = tokens[0]
 

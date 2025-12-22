@@ -1,32 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="7f6aefb4-df7b-47a4-8fd1-6d0a49009611" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dop1.py" beforeDir="false" afterPath="$PROJECT_DIR$/dop1.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dop2.py" beforeDir="false" afterPath="$PROJECT_DIR$/dop2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dop3.py" beforeDir="false" afterPath="$PROJECT_DIR$/dop3.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dop4.py" beforeDir="false" afterPath="$PROJECT_DIR$/dop4.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hcl.py" beforeDir="false" afterPath="$PROJECT_DIR$/hcl.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ini.py" beforeDir="false" afterPath="$PROJECT_DIR$/ini.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/xml_serializer.py" beforeDir="false" afterPath="$PROJECT_DIR$/xml_serializer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;vigeterrus136&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/vigeterrus136/lab4.git&quot;,
+    &quot;accountId&quot;: &quot;a9ec5325-df02-40bf-8fa6-62084e46ba62&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="36I2JArTdy83Dg6cNTczvdqWKKV" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.dop1.executor&quot;: &quot;Run&quot;,
+    &quot;Python.dop2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.dop3.executor&quot;: &quot;Run&quot;,
+    &quot;Python.dop4.executor&quot;: &quot;Run&quot;,
+    &quot;Python.ini.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/yakum/PycharmProjects/lab5&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\yakum\PycharmProjects\lab4\data" />
+      <recent name="C:\Users\yakum\PycharmProjects\lab4" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="lab4" />
@@ -68,16 +112,5 @@
       <updated>1764679691730</updated>
     </task>
     <servers />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/main.py</url>
-          <line>8</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
